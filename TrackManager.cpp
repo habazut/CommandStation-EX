@@ -102,6 +102,14 @@ void TrackManager::Setup(const FSH * shieldname,
         MotorDriver * track0, MotorDriver * track1, MotorDriver * track2,
         MotorDriver * track3, MotorDriver * track4,  MotorDriver * track5,
         MotorDriver * track6, MotorDriver * track7 ) {       
+    if (track0 && track0->isZombie()) { delete track0; track0 = NULL; };
+    if (track1 && track1->isZombie()) { delete track1; track1 = NULL; };
+    if (track2 && track2->isZombie()) { delete track2; track2 = NULL; };
+    if (track3 && track3->isZombie()) { delete track3; track3 = NULL; };
+    if (track4 && track4->isZombie()) { delete track4; track4 = NULL; };
+    if (track5 && track5->isZombie()) { delete track5; track5 = NULL; };
+    if (track6 && track6->isZombie()) { delete track6; track6 = NULL; };
+    if (track7 && track7->isZombie()) { delete track7; track7 = NULL; };
     addTrack(0,track0);
     addTrack(1,track1);
     addTrack(2,track2);

@@ -170,6 +170,12 @@ MotorDriver::MotorDriver(int16_t power_pin, byte signal_pin, byte signal_pin2, i
   currentPin=current_pin;
   if (currentPin!=UNUSED_PIN) {
     int ret = ADCee::init(currentPin);
+#if defined(MOTOR_SHIELD_OVERRIDE) && MOTOR_SHIELD_OVERRIDE == EXCSB1_WITH_EX8874
+    if (ret > 4000 && (currentPin == 36 || currentPin == 39)) {
+      zombie = true;
+      DIAG(F("CSB1 without EX8874: Pin %d is %d"), current_pin, ret);
+    }
+#endif
     if (ret < -1010) { // XXX give value a name later
       DIAG(F("ADCee::init error %d, disable current pin %d"), ret, currentPin);
       currentPin = UNUSED_PIN;

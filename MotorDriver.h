@@ -305,7 +305,11 @@ class MotorDriver {
   inline TRACK_MODE getMode() {
     return trackMode;
   };
+  inline bool isZombie() {
+    return zombie;
+  };
   private:
+    bool zombie = false;
     char trackLetter = '?';
     bool isProgTrack = false; // tells us if this is a prog track
     void  getFastPin(const FSH* type,int pin, bool input, FASTPIN & result);
